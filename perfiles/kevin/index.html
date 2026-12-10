@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16384b">
+  <meta name="description" content="Portafolio interactivo de Kevin Yahir Gutierrez Rocha, estudiante de Ingeniería en Informática.">
+  <title>Kevin Yahir · Portafolio interactivo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <canvas id="world" aria-label="Campus ITESI interactivo en 3D con paradas del portafolio"></canvas>
+
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Inicio">KY<span>.</span></a>
+      <div class="top-title">CAMPUS ITESI <i>·</i> PORTAFOLIO INTERACTIVO</div>
+      <div class="top-actions">
+        <button id="mapOpen" class="pill" type="button">⌖ <span>MAPA</span></button>
+        <button id="helpOpen" class="help-button" type="button" aria-label="Ver controles">?</button>
+      </div>
+    </header>
+
+    <section id="welcome" class="welcome">
+      <div class="welcome-card">
+        <div class="eyebrow"><b></b> DESARROLLO · TECNOLOGÍA · IDEAS ÚTILES</div>
+        <h1>Hola, soy<br><em>Kevin Yahir.</em></h1>
+        <p>Estudiante de Ingeniería en Informática. Camina por mi campus para conocer mis proyectos, habilidades y formación.</p>
+        <button id="start" class="start-button" type="button">ENTRAR AL MUNDO <span>↗</span></button>
+        <small>Recorre el campus. Hay siete paradas por descubrir.</small>
+      </div>
+    </section>
+
+    <section id="hud" class="hud" aria-live="polite">
+      <div class="driver-card"><span class="driver-mark">KY</span><div><strong>KEVIN YAHIR GUTIERREZ ROCHA</strong><small>Estudiante de Ingeniería en Informática</small></div></div>
+      <div class="controls-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> caminar <span>·</span> arrastra para mirar</div>
+      <div class="progress" id="progress">0 / 7 ZONAS</div>
+    </section>
+
+    <div id="nearPrompt" class="near-prompt">ENTER PARA CONOCER ESTA PARADA</div>
+
+    <section id="map" class="map-panel" aria-label="Paradas del portafolio en el campus ITESI">
+      <button id="mapClose" class="close-button" type="button" aria-label="Cerrar mapa">×</button>
+      <div class="eyebrow">CAMPUS ITESI · IRAPUATO</div>
+      <h2>Explora el campus</h2>
+      <p class="map-description">Las paradas del CV están ubicadas junto a los espacios que inspiran cada proyecto.</p>
+      <div id="mapItems" class="map-items"></div>
+    </section>
+
+    <section id="modal" class="modal" aria-modal="true" role="dialog" aria-labelledby="modalTitle">
+      <div class="modal-shade"></div>
+      <article class="modal-card">
+        <button id="modalClose" class="close-button" type="button" aria-label="Cerrar información">×</button>
+        <div class="eyebrow" id="modalKicker"></div>
+        <h2 id="modalTitle"></h2>
+        <div id="modalBody" class="modal-body"></div>
+        <footer><span>KEVIN YAHIR GUTIERREZ ROCHA</span><button id="backToWorld" type="button">VOLVER AL CAMPUS ↗</button></footer>
+      </article>
+    </section>
+
+    <section id="help" class="help-panel" aria-label="Controles">
+      <button id="helpClose" class="close-button" type="button" aria-label="Cerrar controles">×</button>
+      <div class="eyebrow">CÓMO JUGAR</div>
+      <h2>Controles</h2>
+      <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> o flechas para caminar</p>
+      <p><kbd>SHIFT</kbd> correr <span>·</span> <kbd>ESPACIO</kbd> saltar</p>
+      <p><kbd>ENTER</kbd> abrir parada <span>·</span> <kbd>M</kbd> abrir mapa</p>
+      <p><strong>Mouse:</strong> arrastra sobre el mundo para girar la cámara y usa la rueda para acercar o alejar.</p>
+    </section>
+
+    <div class="mobile-controls" id="mobileControls" aria-label="Controles táctiles">
+      <div class="mobile-pad">
+        <button data-key="ArrowUp" aria-label="Avanzar">▲</button>
+        <div><button data-key="ArrowLeft" aria-label="Girar a la izquierda">◀</button><button data-key="ArrowDown" aria-label="Retroceder">▼</button><button data-key="ArrowRight" aria-label="Girar a la derecha">▶</button></div>
+      </div>
+      <button id="mobileJump" class="jump-button" type="button">SALTO</button>
+    </div>
+
+    <footer class="bottom-bar"><span>IRAPUATO, GUANAJUATO</span><span>CAMINA · EXPLORA · DESCUBRE</span><span>PORTAFOLIO 3D</span></footer>
+    <div id="error" class="error" hidden>No se pudo cargar el mundo 3D. Comprueba que tu navegador tenga WebGL habilitado.</div>
+  </main>
+  <script src="vendor/three.min.js"></script><script src="main.js"></script>
+</body>
+</html>

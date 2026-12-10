@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Itzel Rivera · Portafolio 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app"><canvas id="world"></canvas>
+<header><a class="brand" href="#">IR<span>.</span></a><div class="header-center">PORTAFOLIO INTERACTIVO <i>·</i> 2026</div><button id="mapOpen" class="glass">⌖ MAPA</button></header>
+<section id="welcome" class="welcome"><div class="welcome-card"><div class="eyebrow"><b></b> BIENVENIDO A MI MUNDO</div><h1>¡Hola! Soy<br><em>Itzel Daniela.</em></h1><p>Estudiante de Ingeniería Informática. Acompáñame a explorar mi mundo y descubre mi formación, experiencia y proyectos.</p><button id="start">COMENZAR A EXPLORAR <span>↗</span></button><small>Un portafolio diferente, hecho para descubrirse.</small></div></section>
+<div id="hud" class="hud"><div><strong>ITZEL RIVERA</strong><small>Estudiante · Ingeniería Informática</small></div><div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> caminar · arrastra para girar cámara</div><div class="progress" id="progress">0 / 9 VISITADAS</div></div>
+<div id="prompt" class="prompt">PRESIONA ENTER PARA EXPLORAR</div>
+<div class="mobile" id="mobile"><div class="arrows"><button data-key="ArrowUp">▲</button><div><button data-key="ArrowLeft">◀</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button></div></div><button id="touchEnter">VER</button></div>
+<div id="map" class="map"><button id="mapClose" class="x">×</button><div class="eyebrow">MAPA DEL MUNDO</div><h2>Elige un destino</h2><div id="mapItems"></div></div>
+<div id="modal" class="modal"><div class="shade"></div><article><button id="modalClose" class="x">×</button><div class="eyebrow" id="kicker"></div><h2 id="title"></h2><div id="body" class="body"></div><footer><span>ITZEL DANIELA RIVERA ALVARADO</span><button id="back">VOLVER AL MUNDO ↗</button></footer></article></div>
+<div class="footer"><span>IRAPUATO, GUANAJUATO</span><span>EXPLORA · DESCUBRE · CONECTA</span><span>PORTAFOLIO 3D</span></div>
+<div id="error" class="error" hidden>No se pudo cargar el mundo 3D. Comprueba que tu navegador tenga WebGL habilitado.</div>
+</div><script src="vendor/three.min.js"></script><script src="script.js"></script></body></html>
+
+

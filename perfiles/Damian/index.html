@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portafolio académico de Juan Damian Aguirre Sierra, estudiante de Ingeniería en Informática en el ITESI.">
+<meta name="theme-color" content="#0d1b2b">
+<title>Juan Damian Aguirre Sierra · Portafolio</title>
+<link rel="stylesheet" href="css/portafolio.css">
+<script src="js/proyectos.js" defer></script>
+<script src="js/contacto.js" defer></script>
+</head>
+<body id="inicio">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="team-link" href="../index.html"><span class="monogram" aria-hidden="true">JD</span> Portafolios del equipo</a>
+    <nav class="nav" aria-label="Navegación principal">
+      <a href="#perfil">Perfil</a><a href="#proyectos">Proyectos</a><a href="#habilidades">Habilidades</a><a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+<main id="contenido">
+  <section class="hero" aria-labelledby="nombre">
+    <div class="wrap hero-content">
+      <p class="kicker">Portafolio académico</p>
+      <h1 id="nombre">Juan Damian <span>Aguirre Sierra</span></h1>
+      <p class="hero-role">Estudiante de Ingeniería en Informática</p>
+      <p class="hero-lead">Organizo datos y desarrollo aplicaciones para gestionarlos con C# y SQL Server.</p>
+      <div class="actions">
+        <a class="button button-primary" href="docs/cv-juan-damian.pdf" download>Descargar CV (PDF)</a>
+        <a class="button button-secondary" href="#contacto">Contacto</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="perfil" aria-labelledby="titulo-perfil">
+    <div class="wrap intro">
+      <div>
+        <p class="kicker">Perfil</p>
+        <h2 id="titulo-perfil">Sobre mí</h2>
+        <p class="body-text">Me interesan las bases de datos y el desarrollo de software. En mis proyectos académicos he trabajado en aplicaciones para organizar información, flujos para mover datos entre sistemas y prácticas de redes y hardware.</p>
+      </div>
+      <div class="education">
+        <p class="kicker">Formación</p>
+        <h3>Ingeniería en Informática</h3>
+        <p>Instituto Tecnológico Superior de Irapuato (ITESI)</p>
+        <p class="body-text">2023 – en curso · Irapuato, Guanajuato</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section projects" id="proyectos" aria-labelledby="titulo-proyectos">
+    <div class="wrap">
+      <h2 id="titulo-proyectos">Proyectos académicos</h2>
+      <div class="project-grid">
+        <article class="project featured">
+          <div class="project-visual store-visual" aria-hidden="true">
+            <div class="app-window">
+              <div class="window-title"><i></i><i></i><i></i><span>Papelería</span></div>
+              <div class="app-modules"><span>Clientes</span><span>Productos</span><span>Proveedores</span><span>Ventas</span></div>
+              <div class="mock-table"><span>ID</span><span>Producto</span><span>Existencia</span><span>01</span><span>Cuaderno</span><span>48</span><span>02</span><span>Bolígrafo</span><span>120</span><span>03</span><span>Carpeta</span><span>32</span></div>
+            </div>
+            <span class="visual-caption">Recreación visual de la interfaz</span>
+          </div>
+          <div class="project-copy">
+            <p class="kicker">Proyecto en equipo · 2026</p>
+            <h3>Sistema de gestión de papelería</h3>
+            <p>Centraliza el registro de clientes, proveedores, productos y ventas en una aplicación de escritorio.</p>
+            <ul class="tags" aria-label="Stack de Papelería"><li>C#</li><li>Windows Forms</li><li>SQL Server</li><li>ADO.NET</li></ul>
+            <details class="expander">
+              <summary>Ver arquitectura y resultados</summary>
+              <div class="case-study">
+                <h4>Arquitectura</h4>
+                <p>Windows Forms presenta los formularios. ADO.NET conecta la aplicación a SQL Server y ejecuta procedimientos almacenados para registrar, editar y eliminar datos.</p>
+                <h4>Reto técnico</h4>
+                <p>El equipo reutilizó una estructura de formulario configurable para cinco módulos y validó que la cantidad de cada detalle de venta fuera un entero positivo.</p>
+                <h4>Resultado documentado</h4>
+                <p>Se documentaron cinco módulos: clientes, proveedores, productos, ventas y detalle de venta. El informe incluye una captura de la aplicación y una propuesta de automatización de subtotales, totales y existencias en T-SQL.</p>
+              </div>
+            </details>
+            <p class="project-links"><small>Enlace al código original pendiente</small></p>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-visual etl-visual" aria-hidden="true">
+            <div class="pipeline"><span>SQL Server</span><b>›</b><span>SSIS</span><b>›</b><span>MySQL<br>Excel</span></div>
+            <span class="visual-caption">Flujo de datos</span>
+          </div>
+          <div class="project-copy">
+            <p class="kicker">Integración de datos</p>
+            <h3>Integración de datos con SSIS</h3>
+            <p>Prepara y distribuye datos de Northwind en SQL Server para consultarlos en MySQL y Excel.</p>
+            <ul class="tags" aria-label="Stack de integración de datos"><li>SSIS</li><li>SQL Server</li><li>MySQL</li><li>Excel</li><li>Visual Studio 2022</li></ul>
+            <details class="expander">
+              <summary>Probar una simulación del flujo</summary>
+              <div class="demo-panel">
+                <p>Ejemplo web con datos ficticios. El flujo quita espacios y calcula el importe de cada registro.</p>
+                <p><code>« Cuaderno » · 2 × $35</code></p>
+                <button class="inline-button" id="ejecutar-etl" type="button">Transformar registro</button>
+                <p id="resultado-etl" class="demo-output" aria-live="polite"></p>
+              </div>
+            </details>
+            <p class="project-links"><small>Enlace al código original pendiente</small></p>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-visual agenda-visual" aria-hidden="true">
+            <div class="agenda-mock"><span>Mi agenda</span><div><strong>15</strong><span>Entrega de proyecto</span></div><div><strong>18</strong><span>Revisión de avances</span></div></div>
+            <span class="visual-caption">Recreación visual de la agenda</span>
+          </div>
+          <div class="project-copy">
+            <p class="kicker">Desarrollo de aplicaciones</p>
+            <h3>Aplicación de agenda</h3>
+            <p>Reúne los eventos en una interfaz para capturarlos y organizarlos por fecha.</p>
+            <ul class="tags" aria-label="Stack de la agenda"><li>C#</li><li>.NET MAUI</li><li>XAML</li></ul>
+            <details class="expander">
+              <summary>Probar una agenda web</summary>
+              <div class="demo-panel">
+                <p>Demostración web de la captura de eventos. Los datos se borran al recargar.</p>
+                <form id="demo-agenda">
+                  <label for="evento">Evento</label>
+                  <input id="evento" name="evento" maxlength="65" required>
+                  <label for="fecha">Fecha</label>
+                  <input id="fecha" name="fecha" type="date" required>
+                  <button class="inline-button" type="submit">Añadir evento</button>
+                </form>
+                <ul id="lista-eventos" class="event-list" aria-live="polite"></ul>
+              </div>
+            </details>
+            <p class="project-links"><small>Enlace al código original pendiente</small></p>
+          </div>
+        </article>
+      </div>
+      <p class="other-projects"><strong>Otras prácticas</strong> · Monitor de temperatura con Arduino, Ubuntu en VirtualBox y configuración de NFS en Windows Server.</p>
+    </div>
+  </section>
+
+  <section class="section" id="habilidades" aria-labelledby="titulo-habilidades">
+    <div class="wrap">
+      <h2 id="titulo-habilidades">Habilidades y cursos</h2>
+      <div class="skills-layout">
+        <div>
+          <h3>Tecnologías</h3>
+          <dl class="skills-list">
+            <div><dt>Lenguajes y desarrollo</dt><dd>C#, C++, SQL, .NET MAUI, XAML, HTML, CSS y JavaScript</dd></div>
+            <div><dt>Bases de datos e integración</dt><dd>SQL Server, MySQL y SSIS</dd></div>
+            <div><dt>Sistemas y redes</dt><dd>Ubuntu, Windows Server, NFS y VirtualBox</dd></div>
+            <div><dt>Hardware y herramientas</dt><dd>Arduino, Tinkercad, Git, Visual Studio y VS Code</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h3>Formación complementaria</h3>
+          <ul class="courses">
+            <li><strong>Constructor de paz y Yo prevengo la violencia</strong><span>Capacítate para el empleo · 2026</span></li>
+            <li><strong>Foundations of Digital Marketing and E-commerce</strong><span>Google · Coursera · 2024</span></li>
+            <li><strong>Attract and Engage Customers with Digital Marketing</strong><span>Google · Coursera · 2024</span></li>
+            <li><strong>Cómputo básico, Liderazgo y Voluntario</strong><span>Capacítate para el empleo · 2024</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contacto" aria-labelledby="titulo-contacto">
+    <div class="wrap contact-inner">
+      <div>
+        <h2 id="titulo-contacto">Contacto</h2>
+        <p class="contact-intro">Si tienes un proyecto o una oportunidad, puedes escribirme por correo o encontrarme en LinkedIn.</p>
+        <ul class="contact-links">
+          <li><a href="mailto:juandamian160710@gmail.com">juandamian160710@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/juan-damian-aguirre-sierra-607694455">LinkedIn</a></li>
+        </ul>
+      </div>
+      <form id="formulario-contacto" class="contact-form">
+        <div class="form-row">
+          <div class="field"><label for="nombre-contacto">Nombre</label><input id="nombre-contacto" name="nombre" autocomplete="name" maxlength="100" required></div>
+          <div class="field"><label for="correo-contacto">Correo electrónico</label><input id="correo-contacto" name="correo" type="email" autocomplete="email" maxlength="160" required></div>
+        </div>
+        <div class="field"><label for="mensaje-contacto">Mensaje</label><textarea id="mensaje-contacto" name="mensaje" rows="5" maxlength="1500" required></textarea></div>
+        <p id="ayuda-contacto">El formulario prepara un borrador en tu aplicación de correo.</p>
+        <button type="submit" class="button button-primary" aria-describedby="ayuda-contacto">Abrir borrador de correo</button>
+        <p id="estado-contacto" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="wrap"><p>Juan Damian Aguirre Sierra · Irapuato, Guanajuato</p><a href="../index.html">Portafolios del equipo</a></div>
+</footer>
+</body>
+</html>
